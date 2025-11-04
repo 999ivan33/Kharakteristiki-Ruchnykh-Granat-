@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Беспилотные летательные аппараты | Интерактивный урок</title>
+    <style>
+        :root {
+            --primary: #005bbb;
+            --accent: #ffb703;
+            --success: #06d6a0;
+            --danger: #e63946;
+            --background: #f8f9fa;
+            --text: #333333;
+            --secondary: #6c757d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* ШАПКА */
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            background: linear-gradient(135deg, var(--primary), #003d82);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ПРОГРЕСС-БАР */
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin: 40px 0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .progress-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #e0e0e0;
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 4px;
+            background-color: var(--primary);
+            transform: translateY(-50%);
+            z-index: 2;
+            transition: width 0.3s ease;
+        }
+
+        .progress-step {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active .step-circle {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .progress-step.completed .step-circle {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .progress-step:not(.accessible):not(.active) .step-circle {
+            background-color: #e0e0e0;
+            color: var(--secondary);
+            cursor: not-allowed;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e0e0e0;
+            font-weight: bold;
+            margin-bottom: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* ЭТАПЫ УРОКА */
+        .stage {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .stage.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stage h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .stage h3 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fffbeb, #fff5d9);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ЗАДАНИЯ */
+        .task {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        .task h4 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .option:hover {
+            background-color: #f5f5f5;
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        .option input {
+            margin-right: 10px;
+        }
+
+        .matching-container, .classification-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .matching-container, .classification-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .matching-item, .category {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background: white;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .matching-item {
+            cursor: pointer;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .matching-item.active {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .drop-zone {
+            min-height: 60px;
+            border: 2px dashed #e0e0e0;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            transition: all 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .drop-zone.active {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .drop-zone.has-item {
+            border-style: solid;
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .ordering-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .ordering-item {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .ordering-item.active {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .ordering-controls {
+            display: flex;
+            gap: 5px;
+        }
+
+        .ordering-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--secondary);
+            border-radius: 3px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .ordering-btn:active {
+            background-color: #f0f0f0;
+        }
+
+        .fillblank-container {
+            margin: 20px 0;
+        }
+
+        .blank-input {
+            display: inline-block;
+            width: 120px;
+            margin: 0 5px;
+            padding: 5px 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 3px;
+        }
+
+        .blank-input.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.1);
+        }
+
+        .blank-input.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        .task-feedback {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .task-feedback.correct {
+            background-color: rgba(6, 214, 160, 0.1);
+            border: 1px solid var(--success);
+            color: #035e46;
+        }
+
+        .task-feedback.incorrect {
+            background-color: rgba(230, 57, 70, 0.1);
+            border: 1px solid var(--danger);
+            color: #8a2530;
+        }
+
+        /* Мобильная альтернатива для drag-and-drop */
+        .mobile-matching-instruction {
+            text-align: center;
+            font-style: italic;
+            color: var(--secondary);
+            margin: 10px 0;
+            font-size: 0.9rem;
+        }
+
+        /* РЕЗУЛЬТАТЫ */
+        .results-container {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .grade-display {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .score-breakdown {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-item {
+            padding: 15px;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            min-width: 150px;
+        }
+
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .answers-review {
+            text-align: left;
+            margin: 30px 0;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .review-item {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        /* НАВИГАЦИЯ */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: #004a9e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-accent:hover:not(:disabled) {
+            background-color: #e6a500;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:disabled {
+            background-color: #e0e0e0;
+            color: #a0a0a0;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .timer {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .progress-step span {
+                font-size: 0.7rem;
+            }
+            
+            .score-breakdown {
+                flex-direction: column;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .matching-item, .ordering-item {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+            
+            .ordering-controls {
+                flex-direction: column;
+            }
+            
+            .ordering-btn {
+                width: 25px;
+                height: 25px;
+            }
+        }
+
+        /* Улучшения для тач-устройств */
+        @media (hover: none) and (pointer: coarse) {
+            .option:active, .matching-item:active, .ordering-item:active {
+                background-color: #f0f0f0;
+            }
+            
+            .btn:active {
+                transform: scale(0.98);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 1. ШАПКА -->
+        <div class="header">
+            <h1>Беспилотные летательные аппараты в современной войне</h1>
+            <p>Интерактивный урок о роли, классификации и применении дронов в современных конфликтах</p>
+        </div>
+
+        <!-- 2. ПРОГРЕСС-БАР -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+            <div class="progress-step active accessible" data-step="1">
+                <div class="step-circle">1</div>
+                <span class="step-label">Введение</span>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-circle">2</div>
+                <span class="step-label">Теория</span>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-circle">3</div>
+                <span class="step-label">Задания</span>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-circle">4</div>
+                <span class="step-label">Результаты</span>
+            </div>
+        </div>
+
+        <!-- 3. ЭТАПЫ УРОКА -->
+        <!-- ЭТАП 1: ВВЕДЕНИЕ -->
+        <div class="stage active" id="stage1">
+            <h2>Введение в тему БПЛА</h2>
+            
+            <div class="card">
+                <p>Беспилотные летательные аппараты (БПЛА) кардинально изменили современный военный ландшафт. От дорогостоящих "хай-тек-игрушек" они превратились в глаза, уши и кулаки современных армий, обеспечивая разведку, целеуказание и непосредственное нанесение ударов.</p>
+            </div>
+            
+            <h3>Цели урока</h3>
+            <ul>
+                <li>Понять эволюцию и значение дронов в современной войне</li>
+                <li>Изучить классификацию военных БПЛА по размеру и назначению</li>
+                <li>Ознакомиться с боевым применением и вооружением дронов</li>
+                <li>Проанализировать применение БПЛА в современных конфликтах</li>
+                <li>Изучить контрмеры против дронов и мировые тенденции</li>
+            </ul>
+            
+            <h3>Практическая значимость</h3>
+            <p>Понимание роли беспилотников в современной войне позволяет оценить изменения в военной тактике и стратегии, а также предсказать дальнейшее развитие военных технологий. Дроны стали неотъемлемой частью современных вооруженных сил, и их значение продолжает расти.</p>
+            
+            <div class="highlight">
+                <p><strong>Время прохождения:</strong> 10-15 минут</p>
+                <p><strong>Количество заданий:</strong> 8</p>
+                <p><strong>Типы заданий:</strong> одиночный выбор, множественный выбор, соответствие, упорядочивание, заполнение пропусков, классификация</p>
+            </div>
+        </div>
+
+        <!-- ЭТАП 2: ТЕОРИЯ -->
+        <div class="stage" id="stage2">
+            <h2>Теория беспилотных летательных аппаратов</h2>
+            
+            <h3>Эволюция и значение дронов</h3>
+            <div class="card">
+                <p>История БПЛА началась еще в 1849 году, когда австрийская армия использовала беспилотные воздушные шары с бомбами при осаде Венеции. В 1917 году во время Первой мировой войны появился американский проект <strong>Kettering Bug</strong> – деревянный биплан-камикадзе.</p>
+            </div>
+            
+            <p>Главный скачок в развитии дронов произошел не в Пентагоне, а в гаражах энтузиастов, которые превратили элитную технологию в народное оружие, используя камеры GoPro, моторы от электровелосипедов и 3D-принтеры.</p>
+            
+            <h3>Классификация военных БПЛА</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th>Класс по размеру</th>
+                        <th>Пример и роль</th>
+                        <th>Стоимость</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Микро и малые</strong> (до 25 кг)</td>
+                        <td>RQ-11 Raven (2 кг), для разведки на уровне взвода</td>
+                        <td>≈ $35,000 за комплект</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Средние</strong> (до 600 кг)</td>
+                        <td>Hermes 450 (Израиль), для наблюдения на уровне дивизии</td>
+                        <td>От $1 до $10 млн долларов</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Тяжелые</strong> (от тонны)</td>
+                        <td>RQ-4 Global Hawk (США), для стратегической разведки</td>
+                        <td>≈ $130 млн долларов</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Классификация по назначению</h3>
+            <ul>
+                <li><strong>Ударные и многоцелевые:</strong> Воздушные платформы для нанесения ударов, способные нести ракеты. Например, турецкий <strong>Bayraktar TB2</strong> может находиться в воздухе до 27 часов и стоит около $5 млн.</li>
+                <li><strong>Дроны-камикадзе (барражирующие боеприпасы):</strong> Кружат над районом и взрываются при контакте с целью. Примеры: израильский Harop, американский Switchblade 300.</li>
+                <li><strong>FPV-дроны (First-Person View):</strong> Управляются вручную оператором с помощью видеошлема. Отличаются низкой стоимостью ($300-$500 за сборку) и высокой точностью.</li>
+            </ul>
+            
+            <h3>Боевое применение и вооружение</h3>
+            <p>Дроны используются для:</p>
+            <ul>
+                <li><strong>Наведения:</strong> Сбора данных для артиллерии и немедленного нанесения ударов</li>
+                <li><strong>Городские бои:</strong> Проникновения внутрь зданий, зачистки этажей и подсветки целей</li>
+                <li><strong>Логистика:</strong> Доставки боеприпасов, медикаментов и эвакуации легких грузов</li>
+            </ul>
+            
+            <h3>Применение дронов в современных конфликтах</h3>
+            <p>Специальная военная операция в Украине стала "лабораторией" для беспилотников, где обе стороны сделали их центральным элементом тактики.</p>
+            
+            <div class="card">
+                <p><strong>Россия:</strong> Использует «Орлан-10» ($100,000), обеспечивающий до 50% данных для артиллерии, иранские «Шахеды» (дальность до 2,000 км) и собственные «Ланцеты» (камикадзе, $35,000).</p>
+            </div>
+            
+            <div class="card">
+                <p><strong>Украина:</strong> Ставка на переделанные коммерческие дроны (DJI Mavic) и дешевые FPV-дроны ($500-$1,000) для точечных атак. Сформировала Силы беспилотных систем – первый самостоятельный род войск БПЛА в истории.</p>
+            </div>
+            
+            <h3>Контрмеры и мировые лидеры</h3>
+            <ul>
+                <li><strong>РЭБ (Радиоэлектронная борьба):</strong> Подавление связи между оператором и дроном. Например, российская система «Красуха» подавляет сигналы на расстоянии до 300 км.</li>
+                <li><strong>Лазерные комплексы:</strong> Уничтожают электронику дрона на расстоянии, например, американская система «Афина».</li>
+                <li><strong>Физическая защита:</strong> Металлические сетки и решетки над окопами и техникой снижают эффективность атак FPV-дронов на 30–40%.</li>
+            </ul>
+        </div>
+
+        <!-- ЭТАП 3: ЗАДАНИЯ -->
+        <div class="stage" id="stage3">
+            <h2>Проверка знаний</h2>
+            <div class="timer" id="timer">Время: 10:00</div>
+            
+            <div class="task" id="task1">
+                <h4>Задание 1: Одиночный выбор</h4>
+                <p>Какой был первый в истории проект беспилотного летательного аппарата?</p>
+                <div class="options-container">
+                    <div class="option">
+                        <input type="radio" name="task1" value="0">
+                        <span>Kettering Bug (США, 1917)</span>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="task1" value="1">
+                        <span>Беспилотные воздушные шары (Австрия, 1849)</span>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="task1" value="2">
+                        <span>RQ-11 Raven (США, 2000-е)</span>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="task1" value="3">
+                        <span>Bayraktar TB2 (Турция, 2010-е)</span>
+                    </div>
+                </div>
+                <div class="task-feedback" id="feedback1"></div>
+            </div>
+            
+            <div class="task" id="task2">
+                <h4>Задание 2: Множественный выбор</h4>
+                <p>Какие преимущества имеют БПЛА по сравнению с пилотируемой авиацией? (Выберите все верные варианты)</p>
+                <div class="options-container">
+                    <div class="option">
+                        <input type="checkbox" name="task2" value="0">
+                        <span>Ниже стоимость эксплуатации</span>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="task2" value="1">
+                        <span>Отсутствие риска для пилотов</span>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="task2" value="2">
+                        <span>Более высокая точность ударов</span>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="task2" value="3">
+                        <span>Возможность длительного нахождения в воздухе</span>
+                    </div>
+                </div>
+                <div class="task-feedback" id="feedback2"></div>
+            </div>
+            
+            <div class="task" id="task3">
+                <h4>Задание 3: Соответствие</h4>
+                <p>Установите соответствие между классами БПЛА и их характеристиками:</p>
+                <div class="mobile-matching-instruction">Нажмите на элемент слева, затем на область справа для установки соответствия</div>
+                <div class="matching-container">
+                    <div class="matching-column">
+                        <div class="matching-item" data-id="0">Микро и малые БПЛА</div>
+                        <div class="matching-item" data-id="1">Средние БПЛА</div>
+                        <div class="matching-item" data-id="2">Тяжелые БПЛА</div>
+                    </div>
+                    <div class="matching-column">
+                        <div class="drop-zone" data-id="0"></div>
+                        <div class="drop-zone" data-id="1"></div>
+                        <div class="drop-zone" data-id="2"></div>
+                    </div>
+                </div>
+                <div class="options-container" style="display: none;">
+                    <div class="option" data-match="0">RQ-11 Raven, разведка на уровне взвода</div>
+                    <div class="option" data-match="1">Hermes 450, наблюдение на уровне дивизии</div>
+                    <div class="option" data-match="2">RQ-4 Global Hawk, стратегическая разведка</div>
+                </div>
+                <div class="task-feedback" id="feedback3"></div>
+            </div>
+            
+            <div class="task" id="task4">
+                <h4>Задание 4: Упорядочивание</h4>
+                <p>Расставьте в правильном порядке этапы эволюции БПЛА:</p>
+                <div class="mobile-matching-instruction">Используйте кнопки для изменения порядка элементов</div>
+                <div class="ordering-container">
+                    <div class="ordering-item" data-id="0">
+                        <span>Беспилотные воздушные шары с бомбами (Австрия, 1849)</span>
+                        <div class="ordering-controls">
+                            <button class="ordering-btn up-btn">↑</button>
+                            <button class="ordering-btn down-btn">↓</button>
+                        </div>
+                    </div>
+                    <div class="ordering-item" data-id="1">
+                        <span>Kettering Bug (США, 1917)</span>
+                        <div class="ordering-controls">
+                            <button class="ordering-btn up-btn">↑</button>
+                            <button class="ordering-btn down-btn">↓</button>
+                        </div>
+                    </div>
+                    <div class="ordering-item" data-id="2">
+                        <span>RQ-4 Global Hawk (США, 2000-е)</span>
+                        <div class="ordering-controls">
+                            <button class="ordering-btn up-btn">↑</button>
+                            <button class="ordering-btn down-btn">↓</button>
+                        </div>
+                    </div>
+                    <div class="ordering-item" data-id="3">
+                        <span>FPV-дроны в конфликте в Украине (2020-е)</span>
+                        <div class="ordering-controls">
+                            <button class="ordering-btn up-btn">↑</button>
+                            <button class="ordering-btn down-btn">↓</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="task-feedback" id="feedback4"></div>
+            </div>
+            
+            <div class="task" id="task5">
+                <h4>Задание 5: Заполнение пропусков</h4>
+                <p>Заполните пропуски в тексте:</p>
+                <p>БПЛА класса "микро и малые" имеют вес до <input type="text" class="blank-input" id="blank1"> и используются для разведки на уровне <input type="text" class="blank-input" id="blank2">. Примером такого БПЛА является <input type="text" class="blank-input" id="blank3">.</p>
+                <div class="task-feedback" id="feedback5"></div>
+            </div>
+            
+            <div class="task" id="task6">
+                <h4>Задание 6: Классификация</h4>
+                <p>Распределите БПЛА по категориям:</p>
+                <div class="mobile-matching-instruction">Нажмите на элемент, затем на категорию для распределения</div>
+                <div class="classification-container">
+                    <div class="category" data-category="0">
+                        <h5>Ударные и многоцелевые</h5>
+                        <div class="drop-zone category-drop"></div>
+                    </div>
+                    <div class="category" data-category="1">
+                        <h5>Дроны-камикадзе</h5>
+                        <div class="drop-zone category-drop"></div>
+                    </div>
+                    <div class="category" data-category="2">
+                        <h5>FPV-дроны</h5>
+                        <div class="drop-zone category-drop"></div>
+                    </div>
+                </div>
+                <div class="items-to-classify">
+                    <div class="matching-item" data-id="0">Bayraktar TB2</div>
+                    <div class="matching-item" data-id="1">Ланцет</div>
+                    <div class="matching-item" data-id="2">Самодельные дроны с видеошлемом</div>
+                </div>
+                <div class="task-feedback" id="feedback6"></div>
+            </div>
+            
+            <div class="task" id="task7">
+                <h4>Задание 7: Одиночный выбор</h4>
+                <p>Какой тип защиты наиболее эффективен против FPV-дронов?</p>
+                <div class="options-container">
+                    <div class="option">
+                        <input type="radio" name="task7" value="0">
+                        <span>Дорогие ракеты ПВО</span>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="task7" value="1">
+                        <span>Радиоэлектронная борьба (РЭБ)</span>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="task7" value="2">
+                        <span>Металлические сетки и решетки</span>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="task7" value="3">
+                        <span>Лазерные комплексы</span>
+                    </div>
+                </div>
+                <div class="task-feedback" id="feedback7"></div>
+            </div>
+            
+            <div class="task" id="task8">
+                <h4>Задание 8: Множественный выбор</h4>
+                <p>Какие направления развития БПЛА являются перспективными? (Выберите все верные варианты)</p>
+                <div class="options-container">
+                    <div class="option">
+                        <input type="checkbox" name="task8" value="0">
+                        <span>Дроновый рой (сотни беспилотников, управляемых ИИ)</span>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="task8" value="1">
+                        <span>Полная автономия (ИИ самостоятельно выбирает цели)</span>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="task8" value="2">
+                        <span>Увеличение продолжительности полета (до 96 часов)</span>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" name="task8" value="3">
+                        <span>Разработка миниатюрных и тяжелых дронов</span>
+                    </div>
+                </div>
+                <div class="task-feedback" id="feedback8"></div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prevStage3">Назад</button>
+                <button class="btn btn-accent" id="checkTasks">Проверить задания</button>
+                <button class="btn btn-primary" id="nextStage3" disabled>Далее</button>
+            </div>
+        </div>
+
+        <!-- ЭТАП 4: РЕЗУЛЬТАТЫ -->
+        <div class="stage" id="stage4">
+            <h2>Результаты выполнения заданий</h2>
+            
+            <div class="results-container">
+                <div class="grade-display" id="finalGrade">?</div>
+                <p id="gradeMessage"></p>
+                
+                <div class="score-breakdown">
+                    <div class="score-item">
+                        <div>Набрано баллов</div>
+                        <div class="score-value" id="scoreEarned">0</div>
+                        <div>из <span id="maxScore">80</span></div>
+                    </div>
+                    <div class="score-item">
+                        <div>Процент выполнения</div>
+                        <div class="score-value" id="percentage">0%</div>
+                        <div>правильных ответов</div>
+                    </div>
+                    <div class="score-item">
+                        <div>Бонус за время</div>
+                        <div class="score-value" id="timeBonus">0</div>
+                        <div>дополнительных баллов</div>
+                    </div>
+                    <div class="score-item">
+                        <div>Итоговый результат</div>
+                        <div class="score-value" id="finalScore">0</div>
+                        <div>баллов</div>
+                    </div>
+                </div>
+                
+                <div class="answers-review">
+                    <h3>Правильные ответы</h3>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 1:</strong> Kettering Bug (США, 1917) - первый проект беспилотного летательного аппарата.</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 2:</strong> Все варианты верны - БПЛА дешевле в эксплуатации, не несут риска для пилотов, обеспечивают высокую точность и могут долго находиться в воздухе.</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 3:</strong> 
+                          <br>- Микро и малые БПЛА → RQ-11 Raven, разведка на уровне взвода
+                          <br>- Средние БПЛА → Hermes 450, наблюдение на уровне дивизии
+                          <br>- Тяжелые БПЛА → RQ-4 Global Hawk, стратегическая разведка
+                        </p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 4:</strong> Правильный порядок:
+                          <br>1. Беспилотные воздушные шары с бомбами (Австрия, 1849)
+                          <br>2. Kettering Bug (США, 1917)
+                          <br>3. RQ-4 Global Hawk (США, 2000-е)
+                          <br>4. FPV-дроны в конфликте в Украине (2020-е)
+                        </p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 5:</strong> 
+                          <br>- БПЛА класса "микро и малые" имеют вес до <strong>25 кг</strong>
+                          <br>- используются для разведки на уровне <strong>взвода</strong>
+                          <br>- Примером такого БПЛА является <strong>RQ-11 Raven</strong>
+                        </p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 6:</strong> 
+                          <br>- Ударные и многоцелевые → Bayraktar TB2
+                          <br>- Дроны-камикадзе → Ланцет
+                          <br>- FPV-дроны → Самодельные дроны с видеошлемом
+                        </p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 7:</strong> Металлические сетки и решетки - наиболее эффективная защита от FPV-дронов, снижающая их эффективность на 30-40%.</p>
+                    </div>
+                    
+                    <div class="review-item">
+                        <p><strong>Задание 8:</strong> Все варианты верны - дроновый рой, полная автономия, увеличение продолжительности полета и разработка миниатюрных/тяжелых дронов являются перспективными направлениями.</p>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="restartLesson">Начать урок заново</button>
+            </div>
+        </div>
+
+        <!-- 4. НАВИГАЦИЯ -->
+        <div class="navigation" id="mainNavigation">
+            <button class="btn btn-secondary" id="prevBtn" disabled>Назад</button>
+            <button class="btn btn-primary" id="nextBtn">Далее</button>
+        </div>
+    </div>
+
+    <script>
+        // ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+        let currentStage = 1;
+        let maxCompletedStage = 1;
+        let timerValue = 600; // 10 минут в секундах
+        let timerInterval = null;
+        let taskResults = {};
+        let playerScore = 0;
+        let lessonInitialized = false;
+        let tasksCompleted = false;
+        let tasksChecked = false;
+        let selectedMatchingItem = null;
+        let selectedClassificationItem = null;
+
+        // ДАННЫЕ ДЛЯ ЗАДАНИЙ
+        const tasksData = [
+            {
+                id: 1,
+                type: "single",
+                question: "Какой был первый в истории проект беспилотного летательного аппарата?",
+                options: [
+                    "Kettering Bug (США, 1917)",
+                    "Беспилотные воздушные шары (Австрия, 1849)",
+                    "RQ-11 Raven (США, 2000-е)",
+                    "Bayraktar TB2 (Турция, 2010-е)"
+                ],
+                correctAnswers: [0],
+                points: 10
+            },
+            {
+                id: 2,
+                type: "multiple",
+                question: "Какие преимущества имеют БПЛА по сравнению с пилотируемой авиацией?",
+                options: [
+                    "Ниже стоимость эксплуатации",
+                    "Отсутствие риска для пилотов",
+                    "Более высокая точность ударов",
+                    "Возможность длительного нахождения в воздухе"
+                ],
+                correctAnswers: [0, 1, 2, 3],
+                points: 10
+            },
+            {
+                id: 3,
+                type: "matching",
+                question: "Установите соответствие между классами БПЛА и их характеристиками:",
+                leftItems: ["Микро и малые БПЛА", "Средние БПЛА", "Тяжелые БПЛА"],
+                rightItems: [
+                    "RQ-11 Raven, разведка на уровне взвода",
+                    "Hermes 450, наблюдение на уровне дивизии", 
+                    "RQ-4 Global Hawk, стратегическая разведка"
+                ],
+                correctMatches: {0: 0, 1: 1, 2: 2},
+                points: 10
+            },
+            {
+                id: 4,
+                type: "ordering",
+                question: "Расставьте в правильном порядке этапы эволюции БПЛА:",
+                items: [
+                    "Беспилотные воздушные шары с бомбами (Австрия, 1849)",
+                    "Kettering Bug (США, 1917)",
+                    "RQ-4 Global Hawk (США, 2000-е)",
+                    "FPV-дроны в конфликте в Украине (2020-е)"
+                ],
+                correctOrder: [0, 1, 2, 3],
+                points: 10
+            },
+            {
+                id: 5,
+                type: "fillblank",
+                question: "Заполните пропуски в тексте:",
+                text: "БПЛА класса 'микро и малые' имеют вес до BLANK1 и используются для разведки на уровне BLANK2. Примером такого БПЛА является BLANK3.",
+                blanks: [
+                    { correct: ["25 кг", "25kg", "25"] },
+                    { correct: ["взвода", "взвод"] },
+                    { correct: ["RQ-11 Raven", "Raven"] }
+                ],
+                points: 10
+            },
+            {
+                id: 6,
+                type: "classification",
+                question: "Распределите БПЛА по категориям:",
+                items: ["Bayraktar TB2", "Ланцет", "Самодельные дроны с видеошлемом"],
+                categories: [
+                    {
+                        name: "Ударные и многоцелевые",
+                        correctItems: [0]
+                    },
+                    {
+                        name: "Дроны-камикадзе",
+                        correctItems: [1]
+                    },
+                    {
+                        name: "FPV-дроны",
+                        correctItems: [2]
+                    }
+                ],
+                points: 10
+            },
+            {
+                id: 7,
+                type: "single",
+                question: "Какой тип защиты наиболее эффективен против FPV-дронов?",
+                options: [
+                    "Дорогие ракеты ПВО",
+                    "Радиоэлектронная борьба (РЭБ)",
+                    "Металлические сетки и решетки",
+                    "Лазерные комплексы"
+                ],
+                correctAnswers: [2],
+                points: 10
+            },
+            {
+                id: 8,
+                type: "multiple",
+                question: "Какие направления развития БПЛА являются перспективными?",
+                options: [
+                    "Дроновый рой (сотни беспилотников, управляемых ИИ)",
+                    "Полная автономия (ИИ самостоятельно выбирает цели)",
+                    "Увеличение продолжительности полета (до 96 часов)",
+                    "Разработка миниатюрных и тяжелых дронов"
+                ],
+                correctAnswers: [0, 1, 2, 3],
+                points: 10
+            }
+        ];
+
+        // КРИТИЧЕСКИЕ ФУНКЦИИ
+
+        // ИНИЦИАЛИЗАЦИЯ УРОКА
+        function initializeLesson() {
+            if (lessonInitialized) return;
+            loadProgress();
+            initializeEventListeners();
+            initializeTasks();
+            showCurrentStage();
+            updateProgressBar();
+            lessonInitialized = true;
+        }
+
+        // ЗАГРУЗКА ПРОГРЕССА
+        function loadProgress() {
+            const savedProgress = localStorage.getItem('lessonProgress');
+            if (savedProgress) {
+                const progress = JSON.parse(savedProgress);
+                currentStage = progress.currentStage || 1;
+                maxCompletedStage = progress.maxCompletedStage || 1;
+                timerValue = progress.timerValue || 600;
+                taskResults = progress.taskResults || {};
+                playerScore = progress.playerScore || 0;
+                tasksCompleted = progress.tasksCompleted || false;
+                tasksChecked = progress.tasksChecked || false;
+                
+                // Восстанавливаем состояние заданий
+                if (tasksCompleted) {
+                    Object.keys(taskResults).forEach(taskId => {
+                        const result = taskResults[taskId];
+                        if (result.checked) {
+                            highlightTaskResult(parseInt(taskId), result.correct, result.userAnswers, tasksData[taskId-1]);
+                        }
+                    });
+                }
+            }
+        }
+
+        // СОХРАНЕНИЕ ПРОГРЕССА
+        function saveProgress() {
+            const progress = {
+                currentStage,
+                maxCompletedStage,
+                timerValue,
+                taskResults,
+                playerScore,
+                tasksCompleted,
+                tasksChecked
+            };
+            localStorage.setItem('lessonProgress', JSON.stringify(progress));
+        }
+
+        // ИНИЦИАЛИЗАЦИЯ ОБРАБОТЧИКОВ СОБЫТИЙ
+        function initializeEventListeners() {
+            // Навигация по этапам
+            document.getElementById('prevBtn').addEventListener('click', goToPreviousStage);
+            document.getElementById('nextBtn').addEventListener('click', goToNextStage);
+            
+            // Навигация на этапе заданий
+            document.getElementById('prevStage3').addEventListener('click', () => navigateToStep(2));
+            document.getElementById('nextStage3').addEventListener('click', () => navigateToStep(4));
+            
+            // Кнопка проверки заданий
+            document.getElementById('checkTasks').addEventListener('click', checkAllTasks);
+            
+            // Кнопка перезапуска урока
+            document.getElementById('restartLesson').addEventListener('click', restartLesson);
+            
+            // Клики по прогресс-бару
+            document.querySelectorAll('.progress-step').forEach(step => {
+                step.addEventListener('click', () => {
+                    const stepNumber = parseInt(step.getAttribute('data-step'));
+                    navigateToStep(stepNumber);
+                });
+            });
+            
+            // Выбор ответов в заданиях
+            document.querySelectorAll('.option input').forEach(input => {
+                input.addEventListener('change', function() {
+                    const taskId = this.closest('.task').id.replace('task', '');
+                    if (!tasksChecked) {
+                        saveTaskProgress(parseInt(taskId));
+                    }
+                });
+            });
+            
+            // Ввод текста в заданиях с пропусками
+            document.querySelectorAll('.blank-input').forEach(input => {
+                input.addEventListener('input', function() {
+                    const taskId = this.closest('.task').id.replace('task', '');
+                    if (!tasksChecked) {
+                        saveTaskProgress(parseInt(taskId));
+                    }
+                });
+            });
+        }
+
+        // ИНИЦИАЛИЗАЦИЯ ЗАДАНИЙ
+        function initializeTasks() {
+            // Инициализация touch-интерфейса для задания на соответствие
+            initializeMatchingTask();
+            
+            // Инициализация кнопок для задания на упорядочивание
+            initializeOrderingTask();
+            
+            // Инициализация touch-интерфейса для задания на классификацию
+            initializeClassificationTask();
+        }
+
+        // ИНИЦИАЛИЗАЦИЯ TOUCH-ИНТЕРФЕЙСА ДЛЯ СООТВЕТСТВИЯ
+        function initializeMatchingTask() {
+            const matchingItems = document.querySelectorAll('#task3 .matching-item');
+            const dropZones = document.querySelectorAll('#task3 .drop-zone');
+            
+            // Обработчики для элементов слева
+            matchingItems.forEach(item => {
+                // Клик/тап на элемент
+                item.addEventListener('click', function() {
+                    if (tasksChecked) return;
+                    
+                    // Снимаем выделение с других элементов
+                    matchingItems.forEach(i => i.classList.remove('active'));
+                    // Выделяем текущий элемент
+                    this.classList.add('active');
+                    selectedMatchingItem = this;
+                });
+                
+                // Добавляем обработчики для touch-устройств
+                item.addEventListener('touchstart', function(e) {
+                    if (tasksChecked) return;
+                    e.preventDefault();
+                    this.classList.add('active');
+                    selectedMatchingItem = this;
+                });
+            });
+            
+            // Обработчики для зон справа
+            dropZones.forEach(zone => {
+                zone.addEventListener('click', function() {
+                    if (tasksChecked || !selectedMatchingItem) return;
+                    
+                    // Убираем элемент из других зон
+                    dropZones.forEach(z => {
+                        if (z !== this && z.querySelector(`[data-id="${selectedMatchingItem.getAttribute('data-id')}"]`)) {
+                            z.innerHTML = '';
+                            z.classList.remove('has-item');
+                        }
+                    });
+                    
+                    // Добавляем элемент в текущую зону
+                    this.innerHTML = '';
+                    const clone = selectedMatchingItem.cloneNode(true);
+                    clone.classList.remove('active');
+                    this.appendChild(clone);
+                    this.classList.add('has-item');
+                    
+                    // Снимаем выделение
+                    selectedMatchingItem.classList.remove('active');
+                    selectedMatchingItem = null;
+                    
+                    // Сохраняем прогресс
+                    const taskId = this.closest('.task').id.replace('task', '');
+                    saveTaskProgress(parseInt(taskId));
+                });
+                
+                // Добавляем обработчики для touch-устройств
+                zone.addEventListener('touchstart', function(e) {
+                    if (tasksChecked || !selectedMatchingItem) return;
+                    e.preventDefault();
+                    
+                    // Убираем элемент из других зон
+                    dropZones.forEach(z => {
+                        if (z !== this && z.querySelector(`[data-id="${selectedMatchingItem.getAttribute('data-id')}"]`)) {
+                            z.innerHTML = '';
+                            z.classList.remove('has-item');
+                        }
+                    });
+                    
+                    // Добавляем элемент в текущую зону
+                    this.innerHTML = '';
+                    const clone = selectedMatchingItem.cloneNode(true);
+                    clone.classList.remove('active');
+                    this.appendChild(clone);
+                    this.classList.add('has-item');
+                    
+                    // Снимаем выделение
+                    selectedMatchingItem.classList.remove('active');
+                    selectedMatchingItem = null;
+                    
+                    // Сохраняем прогресс
+                    const taskId = this.closest('.task').id.replace('task', '');
+                    saveTaskProgress(parseInt(taskId));
+                });
+            });
+        }
+
+        // ИНИЦИАЛИЗАЦИЯ КНОПОК ДЛЯ УПОРЯДОЧИВАНИЯ
+        function initializeOrderingTask() {
+            const container = document.querySelector('#task4 .ordering-container');
+            const upButtons = document.querySelectorAll('#task4 .up-btn');
+            const downButtons = document.querySelectorAll('#task4 .down-btn');
+            
+            // Обработчики для кнопок "вверх"
+            upButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (tasksChecked) return;
+                    
+                    const item = this.closest('.ordering-item');
+                    const prevItem = item.previousElementSibling;
+                    
+                    if (prevItem) {
+                        container.insertBefore(item, prevItem);
+                        // Сохраняем прогресс
+                        const taskId = item.closest('.task').id.replace('task', '');
+                        saveTaskProgress(parseInt(taskId));
+                    }
+                });
+                
+                // Добавляем обработчики для touch-устройств
+                button.addEventListener('touchstart', function(e) {
+                    if (tasksChecked) return;
+                    e.preventDefault();
+                    
+                    const item = this.closest('.ordering-item');
+                    const prevItem = item.previousElementSibling;
+                    
+                    if (prevItem) {
+                        container.insertBefore(item, prevItem);
+                        // Сохраняем прогресс
+                        const taskId = item.closest('.task').id.replace('task', '');
+                        saveTaskProgress(parseInt(taskId));
+                    }
+                });
+            });
+            
+            // Обработчики для кнопок "вниз"
+            downButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (tasksChecked) return;
+                    
+                    const item = this.closest('.ordering-item');
+                    const nextItem = item.nextElementSibling;
+                    
+                    if (nextItem) {
+                        container.insertBefore(nextItem, item);
+                        // Сохраняем прогресс
+                        const taskId = item.closest('.task').id.replace('task', '');
+                        saveTaskProgress(parseInt(taskId));
+                    }
+                });
+                
+                // Добавляем обработчики для touch-устройств
+                button.addEventListener('touchstart', function(e) {
+                    if (tasksChecked) return;
+                    e.preventDefault();
+                    
+                    const item = this.closest('.ordering-item');
+                    const nextItem = item.nextElementSibling;
+                    
+                    if (nextItem) {
+                        container.insertBefore(nextItem, item);
+                        // Сохраняем прогресс
+                        const taskId = item.closest('.task').id.replace('task', '');
+                        saveTaskProgress(parseInt(taskId));
+                    }
+                });
+            });
+        }
+
+        // ИНИЦИАЛИЗАЦИЯ TOUCH-ИНТЕРФЕЙСА ДЛЯ КЛАССИФИКАЦИИ
+        function initializeClassificationTask() {
+            const items = document.querySelectorAll('#task6 .items-to-classify .matching-item');
+            const dropZones = document.querySelectorAll('#task6 .category-drop');
+            
+            // Обработчики для элементов
+            items.forEach(item => {
+                // Клик/тап на элемент
+                item.addEventListener('click', function() {
+                    if (tasksChecked) return;
+                    
+                    // Снимаем выделение с других элементов
+                    items.forEach(i => i.classList.remove('active'));
+                    // Выделяем текущий элемент
+                    this.classList.add('active');
+                    selectedClassificationItem = this;
+                });
+                
+                // Добавляем обработчики для touch-устройств
+                item.addEventListener('touchstart', function(e) {
+                    if (tasksChecked) return;
+                    e.preventDefault();
+                    this.classList.add('active');
+                    selectedClassificationItem = this;
+                });
+            });
+            
+            // Обработчики для категорий
+            dropZones.forEach(zone => {
+                zone.addEventListener('click', function() {
+                    if (tasksChecked || !selectedClassificationItem) return;
+                    
+                    // Убираем элемент из других категорий
+                    dropZones.forEach(z => {
+                        if (z !== this && z.querySelector(`[data-id="${selectedClassificationItem.getAttribute('data-id')}"]`)) {
+                            z.innerHTML = '';
+                        }
+                    });
+                    
+                    // Добавляем элемент в текущую категорию
+                    this.innerHTML = '';
+                    const clone = selectedClassificationItem.cloneNode(true);
+                    clone.classList.remove('active');
+                    this.appendChild(clone);
+                    
+                    // Снимаем выделение
+                    selectedClassificationItem.classList.remove('active');
+                    selectedClassificationItem = null;
+                    
+                    // Сохраняем прогресс
+                    const taskId = this.closest('.task').id.replace('task', '');
+                    saveTaskProgress(parseInt(taskId));
+                });
+                
+                // Добавляем обработчики для touch-устройств
+                zone.addEventListener('touchstart', function(e) {
+                    if (tasksChecked || !selectedClassificationItem) return;
+                    e.preventDefault();
+                    
+                    // Убираем элемент из других категорий
+                    dropZones.forEach(z => {
+                        if (z !== this && z.querySelector(`[data-id="${selectedClassificationItem.getAttribute('data-id')}"]`)) {
+                            z.innerHTML = '';
+                        }
+                    });
+                    
+                    // Добавляем элемент в текущую категорию
+                    this.innerHTML = '';
+                    const clone = selectedClassificationItem.cloneNode(true);
+                    clone.classList.remove('active');
+                    this.appendChild(clone);
+                    
+                    // Снимаем выделение
+                    selectedClassificationItem.classList.remove('active');
+                    selectedClassificationItem = null;
+                    
+                    // Сохраняем прогресс
+                    const taskId = this.closest('.task').id.replace('task', '');
+                    saveTaskProgress(parseInt(taskId));
+                });
+            });
+        }
+
+        // НАВИГАЦИЯ МЕЖДУ ЭТАПАМИ
+        function navigateToStep(stepNumber) {
+            if (stepNumber < 1 || stepNumber > 4) return;
+            if (!isStepAccessible(stepNumber)) return;
+            
+            // Останавливаем таймер при уходе с этапа заданий
+            if (currentStage === 3 && stepNumber !== 3) {
+                stopTimer();
+            }
+            
+            currentStage = stepNumber;
+            maxCompletedStage = Math.max(maxCompletedStage, stepNumber - 1);
+            
+            showCurrentStage();
+            updateProgressBar();
+            updateNavigationButtons();
+            saveProgress();
+            
+            // Запускаем таймер при переходе на этап заданий
+            if (stepNumber === 3 && !timerInterval) {
+                startTimer();
+            }
+        }
+
+        // ПРОВЕРКА ДОСТУПНОСТИ ЭТАПОВ
+        function isStepAccessible(stepNumber) {
+            if (stepNumber <= currentStage) return true;
+            if (stepNumber === currentStage + 1) return isCurrentStageCompleted(currentStage);
+            if (stepNumber <= maxCompletedStage + 1) return true;
+            return false;
+        }
+
+        // ПРОВЕРКА ЗАВЕРШЕННОСТИ ТЕКУЩЕГО ЭТАПА
+        function isCurrentStageCompleted(stage) {
+            switch(stage) {
+                case 1: // Введение - всегда доступно
+                    return true;
+                case 2: // Теория - всегда доступно
+                    return true;
+                case 3: // Задания - проверяем, выполнены ли все задания
+                    return tasksCompleted;
+                default:
+                    return true;
+            }
+        }
+
+        // ПОКАЗ ТЕКУЩЕГО ЭТАПА
+        function showCurrentStage() {
+            // Скрываем все этапы
+            document.querySelectorAll('.stage').forEach(stage => {
+                stage.classList.remove('active');
+            });
+            
+            // Показываем текущий этап
+            document.getElementById(`stage${currentStage}`).classList.add('active');
+            
+            // Обновляем прогресс-бар
+            updateProgressSteps();
+        }
+
+        // ОБНОВЛЕНИЕ ПРОГРЕСС-БАРА
+        function updateProgressBar() {
+            const progressBar = document.getElementById('progressBar');
+            const progress = ((currentStage - 1) / 3) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        // ОБНОВЛЕНИЕ ШАГОВ ПРОГРЕСС-БАРА
+        function updateProgressSteps() {
+            document.querySelectorAll('.progress-step').forEach(step => {
+                const stepNumber = parseInt(step.getAttribute('data-step'));
+                
+                step.classList.remove('active', 'completed', 'accessible');
+                
+                if (stepNumber === currentStage) {
+                    step.classList.add('active');
+                } else if (stepNumber < currentStage) {
+                    step.classList.add('completed');
+                }
+                
+                if (isStepAccessible(stepNumber)) {
+                    step.classList.add('accessible');
+                }
+            });
+        }
+
+        // ОБНОВЛЕНИЕ КНОПОК НАВИГАЦИИ
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Кнопка "Назад"
+            prevBtn.disabled = currentStage === 1;
+            
+            // Кнопка "Далее"
+            if (currentStage === 4) {
+                nextBtn.style.display = 'none';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                nextBtn.disabled = !isStepAccessible(currentStage + 1);
+            }
+            
+            // Специальная навигация для этапа заданий
+            if (currentStage === 3) {
+                document.getElementById('prevStage3').disabled = false;
+                document.getElementById('nextStage3').disabled = !tasksCompleted;
+            }
+        }
+
+        // ПЕРЕХОД К СЛЕДУЮЩЕМУ ЭТАПУ
+        function goToNextStage() {
+            if (currentStage < 4 && isStepAccessible(currentStage + 1)) {
+                navigateToStep(currentStage + 1);
+            }
+        }
+
+        // ПЕРЕХОД К ПРЕДЫДУЩЕМУ ЭТАПУ
+        function goToPreviousStage() {
+            if (currentStage > 1) {
+                navigateToStep(currentStage - 1);
+            }
+        }
+
+        // ЗАПУСК ТАЙМЕРА
+        function startTimer() {
+            if (timerInterval) return;
+            
+            timerInterval = setInterval(() => {
+                timerValue--;
+                updateTimerDisplay();
+                
+                if (timerValue <= 0) {
+                    stopTimer();
+                    checkAllTasks();
+                }
+                
+                saveProgress();
+            }, 1000);
+        }
+
+        // ОСТАНОВКА ТАЙМЕРА
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        // ОБНОВЛЕНИЕ ОТОБРАЖЕНИЯ ТАЙМЕРА
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timerValue / 60);
+            const seconds = timerValue % 60;
+            document.getElementById('timer').textContent = `Время: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // СОХРАНЕНИЕ ПРОГРЕССА ЗАДАНИЯ
+        function saveTaskProgress(taskId) {
+            const task = tasksData[taskId-1];
+            let userAnswers = [];
+            
+            switch(task.type) {
+                case "single":
+                    const selectedOption = document.querySelector(`#task${taskId} input:checked`);
+                    if (selectedOption) {
+                        userAnswers = [parseInt(selectedOption.value)];
+                    }
+                    break;
+                    
+                case "multiple":
+                    const checkedOptions = document.querySelectorAll(`#task${taskId} input:checked`);
+                    userAnswers = Array.from(checkedOptions).map(option => parseInt(option.value));
+                    break;
+                    
+                case "matching":
+                    const matches = {};
+                    document.querySelectorAll(`#task${taskId} .drop-zone`).forEach(zone => {
+                        const item = zone.querySelector('.matching-item');
+                        if (item) {
+                            const leftId = parseInt(item.getAttribute('data-id'));
+                            const rightId = parseInt(zone.getAttribute('data-id'));
+                            matches[leftId] = rightId;
+                        }
+                    });
+                    userAnswers = matches;
+                    break;
+                    
+                case "ordering":
+                    const order = [];
+                    document.querySelectorAll(`#task${taskId} .ordering-item`).forEach(item => {
+                        order.push(parseInt(item.getAttribute('data-id')));
+                    });
+                    userAnswers = order;
+                    break;
+                    
+                case "fillblank":
+                    const blanks = [];
+                    document.querySelectorAll(`#task${taskId} .blank-input`).forEach(input => {
+                        blanks.push(input.value.trim());
+                    });
+                    userAnswers = blanks;
+                    break;
+                    
+                case "classification":
+                    const classification = {};
+                    document.querySelectorAll(`#task${taskId} .category`).forEach(category => {
+                        const categoryId = parseInt(category.getAttribute('data-category'));
+                        const itemsInCategory = Array.from(category.querySelectorAll('.matching-item')).map(item => 
+                            parseInt(item.getAttribute('data-id'))
+                        );
+                        classification[categoryId] = itemsInCategory;
+                    });
+                    userAnswers = classification;
+                    break;
+            }
+            
+            taskResults[taskId] = {
+                userAnswers,
+                checked: false,
+                correct: false,
+                score: 0
+            };
+            
+            saveProgress();
+        }
+
+        // ПРОВЕРКА ВСЕХ ЗАДАНИЙ
+        function checkAllTasks() {
+            if (tasksChecked) return; // Критическая проверка
+            
+            stopTimer();
+            tasksChecked = true;
+            
+            let totalScore = 0;
+            let tasksCorrect = 0;
+            
+            // Проверяем каждое задание
+            for (let i = 1; i <= tasksData.length; i++) {
+                const task = tasksData[i-1];
+                const result = checkTask(i, task);
+                
+                if (result.correct) {
+                    tasksCorrect++;
+                }
+                
+                totalScore += result.score;
+                taskResults[i] = result;
+            }
+            
+            playerScore = totalScore;
+            tasksCompleted = true;
+            maxCompletedStage = Math.max(maxCompletedStage, 3);
+            
+            // Активируем кнопку перехода к результатам
+            document.getElementById('nextStage3').disabled = false;
+            
+            // Сохраняем прогресс и переходим к результатам
+            saveProgress();
+            updateNavigationButtons();
+            
+            // Показываем результаты
+            showResults();
+        }
+
+        // ПРОВЕРКА ОТДЕЛЬНОГО ЗАДАНИЯ
+        function checkTask(taskId, task) {
+            const result = {
+                userAnswers: taskResults[taskId]?.userAnswers || [],
+                checked: true,
+                correct: false,
+                score: 0
+            };
+            
+            switch(task.type) {
+                case "single":
+                case "multiple":
+                    result.correct = arraysEqual(result.userAnswers, task.correctAnswers);
+                    break;
+                    
+                case "matching":
+                    result.correct = objectsEqual(result.userAnswers, task.correctMatches);
+                    break;
+                    
+                case "ordering":
+                    result.correct = arraysEqual(result.userAnswers, task.correctOrder);
+                    break;
+                    
+                case "fillblank":
+                    let allCorrect = true;
+                    for (let i = 0; i < task.blanks.length; i++) {
+                        const userAnswer = result.userAnswers[i] || '';
+                        const correctVariants = task.blanks[i].correct;
+                        const isBlankCorrect = correctVariants.some(variant => 
+                            userAnswer.toLowerCase().includes(variant.toLowerCase())
+                        );
+                        if (!isBlankCorrect) allCorrect = false;
+                    }
+                    result.correct = allCorrect;
+                    break;
+                    
+                case "classification":
+                    result.correct = objectsEqual(result.userAnswers, 
+                        task.categories.reduce((acc, category, index) => {
+                            acc[index] = category.correctItems;
+                            return acc;
+                        }, {})
+                    );
+                    break;
+            }
+            
+            result.score = result.correct ? task.points : 0;
+            
+            // Визуальная обратная связь
+            highlightTaskResult(taskId, result.correct, result.userAnswers, task);
+            
+            return result;
+        }
+
+        // ВИЗУАЛЬНАЯ ОБРАТНАЯ СВЯЗЬ ДЛЯ ЗАДАНИЙ
+        function highlightTaskResult(taskId, isCorrect, userAnswers, task) {
+            const taskElement = document.getElementById(`task${taskId}`);
+            const feedback = document.getElementById(`feedback${taskId}`);
+            
+            // Устанавливаем текст и стиль обратной связи
+            feedback.textContent = isCorrect ? 
+                "✓ Правильно! Вы получили " + task.points + " баллов." : 
+                "✗ Неправильно. Правильный ответ показан ниже.";
+            feedback.className = `task-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.style.display = 'block';
+            
+            // Блокируем элементы ввода
+            taskElement.querySelectorAll('input, .matching-item, .ordering-item, .ordering-btn').forEach(element => {
+                element.disabled = true;
+                if (element.classList.contains('matching-item') || element.classList.contains('ordering-item')) {
+                    element.style.cursor = 'default';
+                }
+            });
+            
+            // Подсветка правильных/неправильных ответов в зависимости от типа задания
+            switch(task.type) {
+                case "single":
+                case "multiple":
+                    taskElement.querySelectorAll('.option').forEach((option, index) => {
+                        const isSelected = userAnswers.includes(index);
+                        const isCorrectAnswer = task.correctAnswers.includes(index);
+                        
+                        if (isCorrectAnswer) {
+                            option.classList.add('correct');
+                        } else if (isSelected && !isCorrectAnswer) {
+                            option.classList.add('incorrect');
+                        }
+                        
+                        if (isSelected && isCorrectAnswer) {
+                            option.classList.add('selected-correct');
+                        }
+                    });
+                    break;
+                    
+                case "fillblank":
+                    taskElement.querySelectorAll('.blank-input').forEach((input, index) => {
+                        const userAnswer = userAnswers[index] || '';
+                        const correctVariants = task.blanks[index].correct;
+                        const isBlankCorrect = correctVariants.some(variant => 
+                            userAnswer.toLowerCase().includes(variant.toLowerCase())
+                        );
+                        
+                        if (isBlankCorrect) {
+                            input.classList.add('correct');
+                        } else {
+                            input.classList.add('incorrect');
+                        }
+                    });
+                    break;
+                    
+                // Для других типов заданий визуальная обратная связь уже реализована через drag & drop
+            }
+        }
+
+        // ПОКАЗ РЕЗУЛЬТАТОВ
+        function showResults() {
+            const totalPoints = tasksData.reduce((sum, task) => sum + task.points, 0);
+            const percentage = Math.round((playerScore / totalPoints) * 100);
+            
+            // Рассчитываем бонус за время
+            const timeBonus = calculateTimeBonus(totalPoints);
+            const finalScore = playerScore + timeBonus;
+            
+            // Определяем оценку
+            const grade = calculateFinalGrade(percentage);
+            
+            // Обновляем интерфейс результатов
+            document.getElementById('finalGrade').textContent = grade.emoji;
+            document.getElementById('finalGrade').style.color = grade.color;
+            document.getElementById('gradeMessage').textContent = `${grade.name}! ${grade.message}`;
+            
+            document.getElementById('scoreEarned').textContent = playerScore;
+            document.getElementById('maxScore').textContent = totalPoints;
+            document.getElementById('percentage').textContent = `${percentage}%`;
+            document.getElementById('timeBonus').textContent = timeBonus;
+            document.getElementById('finalScore').textContent = finalScore;
+        }
+
+        // РАСЧЕТ БОНУСА ЗА ВРЕМЯ
+        function calculateTimeBonus(maxPossibleScore) {
+            const maxTimeBonus = Math.floor(maxPossibleScore * 0.3);
+            const timeRatio = timerValue / 600;
+            return Math.floor(maxTimeBonus * timeRatio);
+        }
+
+        // ОПРЕДЕЛЕНИЕ ИТОГОВОЙ ОЦЕНКИ
+        function calculateFinalGrade(percentage) {
+            if (percentage >= 90) return { 
+                name: "Отлично", emoji: "🌟", color: "var(--success)",
+                message: "Превосходный результат! Вы отлично усвоили материал о БПЛА."
+            };
+            else if (percentage >= 75) return { 
+                name: "Хорошо", emoji: "👍", color: "var(--accent)",
+                message: "Хороший результат! Вы хорошо разбираетесь в теме БПЛА."
+            };
+            else if (percentage >= 60) return { 
+                name: "Удовлетворительно", emoji: "✅", color: "var(--primary)", 
+                message: "Минимальный порог пройден. Рекомендуется повторить материал о БПЛА."
+            };
+            else return { 
+                name: "Неудовлетворительно", emoji: "📘", color: "var(--danger)",
+                message: "Необходимо повторное изучение материала о беспилотных летательных аппаратах."
+            };
+        }
+
+        // ПЕРЕЗАПУСК УРОКА
+        function restartLesson() {
+            // Сбрасываем все переменные
+            currentStage = 1;
+            maxCompletedStage = 1;
+            timerValue = 600;
+            taskResults = {};
+            playerScore = 0;
+            tasksCompleted = false;
+            tasksChecked = false;
+            selectedMatchingItem = null;
+            selectedClassificationItem = null;
+            
+            // Останавливаем таймер
+            stopTimer();
+            
+            // Сбрасываем состояние заданий
+            document.querySelectorAll('.task').forEach(task => {
+                // Сбрасываем inputs
+                task.querySelectorAll('input').forEach(input => {
+                    input.checked = false;
+                    input.disabled = false;
+                });
+                
+                // Сбрасываем drag & drop элементы
+                task.querySelectorAll('.drop-zone').forEach(zone => {
+                    zone.innerHTML = '';
+                    zone.classList.remove('has-item');
+                });
+                
+                // Сбрасываем выделение
+                task.querySelectorAll('.matching-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Восстанавливаем исходный порядок для упорядочивания
+                if (task.id === 'task4') {
+                    const container = task.querySelector('.ordering-container');
+                    const items = Array.from(container.querySelectorAll('.ordering-item'));
+                    items.sort((a, b) => parseInt(a.getAttribute('data-id')) - parseInt(b.getAttribute('data-id')));
+                    container.innerHTML = '';
+                    items.forEach(item => {
+                        container.appendChild(item);
+                    });
+                }
+                
+                // Восстанавливаем элементы для классификации
+                if (task.id === 'task6') {
+                    const itemsContainer = task.querySelector('.items-to-classify');
+                    const items = Array.from(itemsContainer.querySelectorAll('.matching-item'));
+                    items.sort((a, b) => parseInt(a.getAttribute('data-id')) - parseInt(b.getAttribute('data-id')));
+                    itemsContainer.innerHTML = '';
+                    items.forEach(item => {
+                        itemsContainer.appendChild(item);
+                    });
+                    
+                    // Очищаем категории
+                    task.querySelectorAll('.category-drop').forEach(zone => {
+                        zone.innerHTML = '';
+                    });
+                }
+                
+                // Сбрасываем стили
+                task.querySelectorAll('.option').forEach(option => {
+                    option.className = 'option';
+                });
+                
+                task.querySelectorAll('.blank-input').forEach(input => {
+                    input.value = '';
+                    input.className = 'blank-input';
+                });
+                
+                // Скрываем обратную связь
+                const feedback = task.querySelector('.task-feedback');
+                if (feedback) {
+                    feedback.style.display = 'none';
+                }
+            });
+            
+            // Обновляем интерфейс
+            updateTimerDisplay();
+            showCurrentStage();
+            updateProgressBar();
+            updateNavigationButtons();
+            
+            // Очищаем сохраненный прогресс
+            localStorage.removeItem('lessonProgress');
+            
+            // Переинициализируем задания
+            initializeMatchingTask();
+            initializeOrderingTask();
+            initializeClassificationTask();
+        }
+
+        // ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+
+        // СРАВНЕНИЕ МАССИВОВ
+        function arraysEqual(a, b) {
+            if (a.length !== b.length) return false;
+            for (let i = 0; i < a.length; i++) {
+                if (a[i] !== b[i]) return false;
+            }
+            return true;
+        }
+
+        // СРАВНЕНИЕ ОБЪЕКТОВ
+        function objectsEqual(a, b) {
+            const aKeys = Object.keys(a);
+            const bKeys = Object.keys(b);
+            
+            if (aKeys.length !== bKeys.length) return false;
+            
+            for (let key of aKeys) {
+                if (Array.isArray(a[key]) && Array.isArray(b[key])) {
+                    if (!arraysEqual(a[key], b[key])) return false;
+                } else if (a[key] !== b[key]) {
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        // ЗАПУСК УРОКА ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+        document.addEventListener('DOMContentLoaded', initializeLesson);
+    </script>
+</body>
+</html>
